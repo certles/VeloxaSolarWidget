@@ -167,9 +167,9 @@ class Block {
 			array(
 				'widgets'       => $labels,
 				'proWidgets'    => $pro,
-				'proNotice'     => __( 'This widget is available in the Pro version.', 'veloxa-solar-widget' ),
+				'proNotice'     => __( 'This widget is not available in this version.', 'veloxa-solar-widget' ),
 				'agencyWidgets' => $agency,
-				'agencyNotice'  => __( 'This widget is available in the Agency plan.', 'veloxa-solar-widget' ),
+				'agencyNotice'  => __( 'This widget is not available in this version.', 'veloxa-solar-widget' ),
 				// Widgety bez wyboru źródła (suma wszystkich instalacji).
 				'noSource'      => Widget_Renderer::NO_SOURCE_WIDGETS,
 				'attributes'    => is_array( $attribute_options ) ? $attribute_options : array(),

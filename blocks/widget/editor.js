@@ -52,14 +52,10 @@
 			var withoutSource = -1 !== noSource.indexOf( attributes.widget );
 			var unsupported = ! isPro && ! isAgency && ! withoutSource && selected && selected.widgets && -1 === selected.widgets.indexOf( attributes.widget );
 
-			// Widgety Pro bez działającego kodu Pro: na liście z oznaczeniem,
-			// po wybraniu komunikat zamiast podglądu (bez błędu, bez danych).
-			Object.keys( proWidgets ).forEach( function ( key ) {
-				widgetOptions.push( { value: key, label: proWidgets[ key ] + ' (Pro)' } );
-			} );
-			Object.keys( agencyWidgets ).forEach( function ( key ) {
-				widgetOptions.push( { value: key, label: agencyWidgets[ key ] + ' (Agency)' } );
-			} );
+			// Widgety Pro/Agency bez ich kodu nie trafiają na listę (sprzedaż
+			// wstrzymana od 2026-12; wcześniej: oznaczenie „(Pro)”/„(Agency)”).
+			// Blok z takim widgetem zapisanym wcześniej pokazuje komunikat
+			// zamiast podglądu (bez błędu, bez danych).
 
 			// Atrybuty zależne od widgetu (np. period, show) — opcje z kodu Pro.
 			var extra = attributeOptions[ attributes.widget ] || {};

@@ -466,7 +466,9 @@ class Connections_Page {
 			)
 		);
 		$available_types = array_intersect_key( $available_types, $form_types );
-		$pro_sources     = self::pro_source_cards( $available_types );
+		// Sprzedaż wstrzymana od 2026-12: bez kart źródeł Pro i odnośnika do planów.
+		// Przy wznowieniu: self::pro_source_cards( $available_types ).
+		$pro_sources = array();
 
 		require __DIR__ . '/views/connections-page.php';
 	}

@@ -331,7 +331,7 @@ class Widget_Renderer {
 			 *
 			 * @param string $message Komunikat.
 			 */
-			return self::pro_notice( (string) apply_filters( 'veloxa_solar_pro_widget_notice', __( 'This widget is available in the Pro version.', 'veloxa-solar-widget' ) ) );
+			return self::pro_notice( (string) apply_filters( 'veloxa_solar_pro_widget_notice', __( 'This widget is not available in this version.', 'veloxa-solar-widget' ) ) );
 		}
 
 		if ( ! in_array( $widget, $widgets, true ) && in_array( $widget, self::AGENCY_WIDGETS, true ) ) {
@@ -341,7 +341,7 @@ class Widget_Renderer {
 			 *
 			 * @param string $message Komunikat.
 			 */
-			return self::pro_notice( (string) apply_filters( 'veloxa_solar_agency_widget_notice', __( 'This widget is available in the Agency plan.', 'veloxa-solar-widget' ) ) );
+			return self::pro_notice( (string) apply_filters( 'veloxa_solar_agency_widget_notice', __( 'This widget is not available in this version.', 'veloxa-solar-widget' ) ) );
 		}
 
 		if ( ! in_array( $widget, $widgets, true ) ) {

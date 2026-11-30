@@ -4,7 +4,7 @@ Tags: solar, photovoltaic, solar energy, home assistant, solar panel
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.7.12
+Stable tag: 0.7.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,29 +14,7 @@ Show solar panel production from Home Assistant, an inverter cloud API or a push
 
 Veloxa Solar Widget is a presentation layer for photovoltaic data you already monitor elsewhere. It is not a monitoring system: it takes the data your inverter cloud, gateway or Home Assistant already has and shows it nicely on your website — on a company page, in a case study, or on a screen in your reception area.
 
-**Free and Pro**
-
-**Free** — no limits: add as many installations, data sources and widgets as you need.
-
-* Widgets: current power, energy today, total energy, summary, battery, avoided CO₂
-* Data sources: Generic REST / JSON, push, Home Assistant, SolaX Cloud (beta)
-
-**Pro** — everything in Free, plus:
-
-* Daily production chart
-* Production history (30 days, 12 months, this year) and statistics
-* Full-screen display for a TV or tablet
-* Energy flow: solar, home, battery and grid in one diagram
-* Electricity prices (RCE) in Poland for today and tomorrow, with the cheapest hour
-* Estimated value of the energy exported to the grid at RCE prices
-* Solarman cloud data source (your own Solarman API access)
-* SolarEdge cloud data source (beta)
-
-**Agency** — everything in Pro, plus:
-
-* "Our installations": all your installations in one widget
-* Add every plant of a Solarman account at once
-* Your branding: company name, logo and brand colour
+**Free, with no limits** — add as many installations, data sources and widgets as you need.
 
 **Widgets**
 
@@ -58,27 +36,9 @@ Every widget is available as a block and as a shortcode, shows when the data was
 
 You can edit every data source later — for example, replace an API key or a Home Assistant token — without losing its settings or breaking the widgets that use it.
 
-**Pro**
-
-* Daily production chart built from the history the plugin collects.
-* Production history — daily bars for the last 30 days, or monthly bars for the last 12 months or this year. A day without data is shown as a gap, never as zero; estimated days and the current, incomplete day or month are marked.
-* Statistics — production this year, total production since data collection started, the best day and the peak power. Choose which items are shown publicly.
-* Full-screen display at an address such as /solar-display/your-connection-id/ for a TV or tablet in your reception area — large type, refreshing automatically, without the theme's navigation. Three layouts (summary; energy flow with battery; flow with today's chart and statistics), dark or light, for landscape TVs and portrait tablets. When data stops arriving or the screen loses its network connection, it says so and resumes by itself.
-* Energy flow — solar panels, home, battery and grid on one diagram, with the direction of each flow. Shown when your source reports the solar power and the home consumption; parts your source does not report (for example no battery) are left out.
-* Electricity prices (RCE) — the Polish wholesale electricity price published by PSE for today and, after about 14:00, for tomorrow: a bar chart of every 15-minute interval, the cheapest and the most expensive hour (or any window from 15 minutes to 4 hours), and a table, in PLN/kWh or PLN/MWh. Prices are downloaded once an hour after you switch them on in the settings; this is the wholesale price, not the price on an electricity bill.
-* Exported energy value (RCE) — an estimate of what the energy your installation exports to the grid is worth at RCE prices: the export in every 15 minutes (from the grid power your source reports) × the RCE price of those 15 minutes, for today, this month and since the calculation started. Gaps in the readings are not guessed — the widget shows how much of the time the readings cover. Depending on your contract, net-billing settles with RCE prices or with the monthly price (RCEm), so this is not the amount on your bill. Needs a source that reports grid power.
-* SolarEdge cloud data source (beta) — reads solar power, energy today and total, and — with a meter — home consumption, grid and battery, using the site API key from the SolarEdge monitoring portal (or an installer's account key; Agency: add every site at once). Refreshes every 15 minutes by default to stay within SolarEdge's 300 requests a day.
-* Solarman cloud data source — reads solar power, home consumption, battery and grid directly from the Solarman cloud, without Home Assistant or a custom API mapping. Requires your own Solarman API access (APP ID and APP SECRET, requested from Solarman support) and your Solarman account login. Energy today is calculated from the inverter's total energy counter. When your site has few visitors and data is refreshed rarely, the plugin fills the gaps from Solarman's own history: exact daily totals, energy today and the 5-minute readings for the daily chart and peak power.
-
-**Agency — for installers**
-
-* "Our installations" — all your public installations in one widget: how much they produce right now, energy today, total energy and avoided CO₂, with a list of the installations and their current power. Ideal for an installer's "our projects" page.
-* Solarman: add every plant of a Solarman account as a separate data source in one step, with refresh intervals that keep all plants within the daily request limit.
-* Your branding — your company name and logo in the header of the full-screen display, and your brand colour for the chart line, the battery level and the history bars.
-
 **Beta data sources**
 
-SolaX Cloud, SolarEdge and the name-based Home Assistant suggestions are built from the manufacturers' documentation and have not yet been confirmed on a real installation of each type. They are marked "beta". Compare the values with the manufacturer's app; the plugin also checks every reading of a beta source (for example energy today larger than total energy, negative solar power, battery outside 0–100 %, a daily counter going down) and writes problems to the Diagnostics error log. The raw values received are shown on the data source's edit screen — if something is wrong, send them with the diagnostic report and we will correct the mapping. Nothing is sent anywhere automatically.
+SolaX Cloud and the name-based Home Assistant suggestions are built from the manufacturers' documentation and have not yet been confirmed on a real installation of each type. They are marked "beta". Compare the values with the manufacturer's app; the plugin also checks every reading of a beta source (for example energy today larger than total energy, negative solar power, battery outside 0–100 %, a daily counter going down) and writes problems to the Diagnostics error log. The raw values received are shown on the data source's edit screen — if something is wrong, send them with the diagnostic report and we will correct the mapping. Nothing is sent anywhere automatically.
 
 **Home consumption**
 
@@ -108,12 +68,9 @@ Every other outbound request goes only to the addresses **you** configure:
 
 * Generic REST sources: the API URL you enter, with the authorization header you enter. The plugin requests it in the background at the interval you set (at least every 5 minutes) to read your production data. Refer to your data provider's terms of use and privacy policy.
 * Home Assistant: the Home Assistant address you enter, using the access token you enter, to read the states of the sensors you choose — when you set up the connection and then in the background at the interval you set — and, when readings are missing, the recorded history of those sensors.
-* Solarman (Pro only, when you add a Solarman data source): the Solarman cloud API at globalapi.solarmanpv.com. The plugin sends your APP ID, APP SECRET, account e-mail and a SHA-256 hash of your Solarman password to obtain an access token, then requests your plant's current data in the background at the interval you set, and — a few times a day, when readings are missing — your plant's daily and 5-minute history (at most 500 requests per day per APP ID in total). Solarman (IGEN Tech Co., Ltd.): [Terms of Service](https://protocol.solarmanpv.com/SOLARMAN/service_en.html), [Privacy Policy](https://protocol.solarmanpv.com/SOLARMAN/privacy_en.html).
 
 * SolaX Cloud (when you add a SolaX Cloud data source): www.solaxcloud.com. The plugin sends your SolaxCloud token ID and the registration number of your inverter's dongle to read its current data, in the background at the interval you set (SolaX allows 10 requests a minute and 10,000 a day). SolaX: [Terms of Use](https://www.solaxpower.com/terms-of-use.html), [Privacy Policy](https://www.solaxpower.com/privacy-policy.html).
-* SolarEdge (Pro only, when you add a SolarEdge data source): monitoringapi.solaredge.com. The plugin sends your API key and site ID to read the site overview and current power flow, in the background at the interval you set (at most 280 requests a day per API key). SolarEdge: [API Terms and Conditions](https://www.solaredge.com/sites/default/files/api_license_terms_and_conditions_aug2013.pdf), [Privacy Policy](https://www.solaredge.com/en/privacy-policy).
 
-* PSE S.A. — electricity prices (Pro only, when an administrator switches on "Electricity prices (RCE)" in the settings): api.raporty.pse.pl. Once an hour the plugin requests the published RCE prices (Polish wholesale market price) for today and, after about 14:00 Polish time, for tomorrow; once a day it also requests the past 6 days that are not stored yet (so the exported energy value has data right after the module is switched on). The request contains only the date and your site address in the User-Agent; no visitor or installation data is sent, and visitors' pages never contact PSE. Polskie Sieci Elektroenergetyczne S.A.: [website](https://www.pse.pl/), [reports and data](https://raporty.pse.pl/). The prices are public sector information re-used under PSE's terms: the widgets name the source and the download time and say how the plugin processed the prices (unit conversion, cheapest hours, export value estimate).
 
 Push channels receive data on your own site and send nothing out.
 
@@ -132,7 +89,7 @@ For security, the plugin refuses to connect to local and private network address
 
 = Which shortcode attributes are available? =
 
-`[veloxa_solar widget="power|today|total|summary|battery|co2" connection="ID" style="card|minimal" label="Your label"]`. Pro adds `widget="chart|flow|history|stats"`, with `period="30d|12m|year"` for history and `show="year,total,best_day,max_power"` for statistics. Pro also adds `widget="rce"` (electricity prices; no `connection` needed) with `day="today|tomorrow"`, `view="both|chart|table"`, `unit="kwh|mwh"` and `window="60"` (the cheapest/most expensive window in minutes, 15–240), and `widget="rce_export"` (exported energy value; needs a data source with grid power) with `show="today,month,total"`. Agency adds `widget="portfolio"` with `show="power,today,total,co2,list"` and optionally `connections="id1,id2"` (by default all data sources shown on public pages). The `connection` attribute takes the connection's ID, shown under its name on the Solar Widget → Connections screen. The ID never changes, so renaming a connection does not break your shortcodes or the full-screen display address. With only one data source, `connection` can be left out. An unknown value shows editors a message with the allowed values.
+`[veloxa_solar widget="power|today|total|summary|battery|co2" connection="ID" style="card|minimal" label="Your label"]`.
 
 = How is the avoided CO₂ calculated? =
 
@@ -151,11 +108,11 @@ The plugin refreshes data with WP-Cron, which WordPress runs only when someone o
 
 Most hosting control panels have a "Cron jobs" screen for this.
 
-The Diagnostics screen warns you when a data source was refreshed much less often than set in the last 24 hours. Home Assistant and Solarman (Pro) data sources fill the gaps from their own history: daily totals for days without readings (Home Assistant keeps 10 days of history by default), the daily chart and the peak power — so the history and statistics stay complete even with few visitors.
+The Diagnostics screen warns you when a data source was refreshed much less often than set in the last 24 hours. Home Assistant data sources fill the gaps from their own history: daily totals for days without readings (Home Assistant keeps 10 days of history by default) and the peak power — so the data stays complete even with few visitors.
 
 = Will many visitors cause many requests to my data source? =
 
-No. Visitors only read the last saved reading from your WordPress database — the plugin requests data in the background, once per the interval you set for each data source, however many people view the page. For Solarman (Pro) there is also a hard limit of 500 requests a day per APP ID.
+No. Visitors only read the last saved reading from your WordPress database — the plugin requests data in the background, once per the interval you set for each data source, however many people view the page.
 
 = Can I use the same Solarman APP ID for several plants or sites? =
 
@@ -187,12 +144,11 @@ The free version is mirrored on GitHub: [github.com/certles/VeloxaSolarWidget](h
 4. Choosing Home Assistant sensors — only sensors that match each value by type and unit are listed.
 5. The Summary widget on a page — current power, energy today and total energy, with the time of the last update.
 6. The "Solar production" block in the editor, with the widget, data source and style settings.
-7. Pro: the daily production chart.
-8. Pro: the full-screen display on a TV in a reception area.
-9. Pro: energy flow — solar, home, battery and grid with the direction of each flow.
-10. Pro: production history for the last 30 days and statistics.
 
 == Changelog ==
+
+= 0.7.13 =
+* Changed: paid versions are not offered at the moment, so the plugin no longer shows upgrade links, a plans page, Pro data sources or widgets that need a paid version.
 
 = 0.7.12 =
 * New: connection option "Always calculate it from the energy balance" for home consumption. Use it when the measured home consumption leaves out some loads and the energy flow does not add up: the plugin calculates it as solar + grid − battery and marks it with "≈". Off by default; existing connections do not change.

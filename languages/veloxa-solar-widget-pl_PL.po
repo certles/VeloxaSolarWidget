@@ -1632,8 +1632,8 @@ msgid "Generic REST / JSON API"
 msgstr "Generic REST / JSON API"
 
 #: includes/class-pro-notice.php:105
-msgid "The full-screen display is available in the Pro version."
-msgstr "Tryb pełnoekranowy jest dostępny w wersji Pro."
+msgid "The full-screen display is not available in this version."
+msgstr "Tryb pełnoekranowy nie jest dostępny w tej wersji."
 
 #: includes/class-review-notice.php:255 includes/class-review-notice.php:262
 msgid "The link has expired. Go back and try again."
@@ -3179,13 +3179,8 @@ msgstr "Produkcja fotowoltaiki"
 
 #: includes/widgets/class-block.php:170
 #: includes/widgets/class-widget-renderer.php:334
-msgid "This widget is available in the Pro version."
-msgstr "Ten widget jest dostępny w wersji Pro."
-
-#: includes/widgets/class-block.php:172
-#: includes/widgets/class-widget-renderer.php:344
-msgid "This widget is available in the Agency plan."
-msgstr "Ten widget jest dostępny w planie Agency."
+msgid "This widget is not available in this version."
+msgstr "Ten widget nie jest dostępny w tej wersji."
 
 #: includes/widgets/class-block.php:177
 msgid "Card"

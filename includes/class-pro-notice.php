@@ -102,7 +102,7 @@ class Pro_Notice {
 			 *
 			 * @param string $message Komunikat.
 			 */
-			esc_html( (string) apply_filters( 'veloxa_solar_pro_display_notice', __( 'The full-screen display is available in the Pro version.', 'veloxa-solar-widget' ) ) ),
+			esc_html( (string) apply_filters( 'veloxa_solar_pro_display_notice', __( 'The full-screen display is not available in this version.', 'veloxa-solar-widget' ) ) ),
 			esc_html__( 'Veloxa Solar Widget', 'veloxa-solar-widget' ),
 			array(
 				'response'  => 404,

@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Veloxa Solar Widget – Solar Production Display 0.7.12\n"
+"Project-Id-Version: Veloxa Solar Widget – Solar Production Display 0.7.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/veloxa-solar-widget\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1366,7 +1366,7 @@ msgid "Generic REST / JSON API"
 msgstr ""
 
 #: includes/class-pro-notice.php:105
-msgid "The full-screen display is available in the Pro version."
+msgid "The full-screen display is not available in this version."
 msgstr ""
 
 #: includes/class-review-notice.php:255
@@ -2654,12 +2654,7 @@ msgstr ""
 
 #: includes/widgets/class-block.php:170
 #: includes/widgets/class-widget-renderer.php:334
-msgid "This widget is available in the Pro version."
-msgstr ""
-
-#: includes/widgets/class-block.php:172
-#: includes/widgets/class-widget-renderer.php:344
-msgid "This widget is available in the Agency plan."
+msgid "This widget is not available in this version."
 msgstr ""
 
 #: includes/widgets/class-block.php:177
