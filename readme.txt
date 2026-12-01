@@ -14,6 +14,8 @@ Show solar panel production from Home Assistant, an inverter cloud API or a push
 
 Veloxa Solar Widget is a presentation layer for photovoltaic data you already monitor elsewhere. It is not a monitoring system: it takes the data your inverter cloud, gateway or Home Assistant already has and shows it nicely on your website — on a company page, in a case study, or on a screen in your reception area.
 
+**Guide and demo:** [How to show your solar production on a WordPress site](https://wpveloxa.com/guides/show-solar-production-on-wordpress/) · [live demo, in Polish](https://demo-solar.wpveloxa.com/) · [plugin page](https://wpveloxa.com/veloxa-solar-widget/)
+
 **Free, with no limits** — add as many installations, data sources and widgets as you need.
 
 **Widgets**
